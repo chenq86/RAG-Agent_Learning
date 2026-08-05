@@ -1,0 +1,24 @@
+from langchain_core.output_parsers import StrOutputParser
+from langchain_community.chat_models.tongyi import ChatTongyi
+from langchain_core.prompts import PromptTemplate
+from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
+model = ChatTongyi(model="qwen3-max")
+
+prompt = PromptTemplate.from_template(
+    "我邻居姓：{last_name}，刚生了{gender},请起名，仅返回名字，不要其他文字。"
+)
+
+
+# 创建一个字符串输出解析器
+output_parser = StrOutputParser()
+
+
+chain = prompt | model | output_parser | model | output_parser
+
+res = chain.invoke(
+    {"last_name": "张", "gender": "男"},)
+print(res) 
+
+
+
+

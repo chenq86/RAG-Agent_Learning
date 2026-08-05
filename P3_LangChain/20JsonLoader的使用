@@ -1,0 +1,11 @@
+from langchain_community.document_loaders import JSONLoader
+
+loader = JSONLoader(
+    file_path="./data/stu_json_lines.json",
+    jq_schema=".name",
+    text_content = False,  #指定是否将JSON对象的内容作为文本内容加载，默认为True，如果设置为False，则不会将JSON对象的内容作为文本内容加载
+    json_lines = True  #指定是否将JSON文件作为JSON Lines格式加载，(每一行都是独立的Json对象)
+)
+
+document = loader.load()
+print(document)  #打印加载的文档列表

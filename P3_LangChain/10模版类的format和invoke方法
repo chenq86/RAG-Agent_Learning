@@ -1,0 +1,18 @@
+from langchain_core.prompts import PromptTemplate
+from langchain_core.prompts import FewShotPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate
+
+
+"""
+PromptTemplate -> StringPromptTemplate -> BasePromptTemplate -> RunnableSerializable -> Runnable
+FewShotPromptTemplate -> StringPromptTemplate -> BasePromptTemplate
+ChatPromptTemplate -> BaseChatPromptTemplate -> BasePromptTemplate
+"""
+
+template = PromptTemplate.from_template("我的邻居是：{last_name}，最喜欢{hobby}")  # 通过模板字符串创建PromptTemplate对象
+
+prompt_text = template.format(last_name="张", hobby="吃火锅")  # 通过format方法注入变量，返回字符串
+print(prompt_text,type(prompt_text))  # 打印生成的提示文本
+
+prompt_value = template.invoke(input={"last_name": "李", "hobby": "打篮球"})  # 通过invoke方法注入变量，返回PromptValue对象
+print(prompt_value,type(prompt_value))  # 打印生成的提示值

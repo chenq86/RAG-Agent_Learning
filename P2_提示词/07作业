@@ -1,0 +1,62 @@
+from openai import OpenAI
+import json
+
+
+client = OpenAI(
+    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+    #base_url="http://localhost:11434/v1"
+)
+
+schema = ["期数","中奖号码","一等奖"]
+
+examples_data = [
+    {
+        "content":"2025年第100期，开好红球22 21 06 01 03 11 蓝球07，一等奖中奖为2注。",
+        "answers": {
+            "期数": "2025100",
+            "中奖号码": [22, 21, 6, 1, 3, 11, 7],
+            "一等奖": "2注"
+        }
+    },
+    {
+        "content":"2025101期，有3注1等奖，10注2等奖，开奖蓝球11，中奖红球3、5、7、11、12、16。",
+                "answers": {
+                    "期数": "2025101",
+                    "中奖号码": [3, 5, 7, 11, 12, 16, 11],
+                    "一等奖": "3注"
+                }
+    }
+]
+
+questions = [
+    "2025年第102期，开奖号码08 12 15 18 24 30，蓝球09，一等奖中奖1注，二等奖中奖8注。",
+
+    "2025年第103期，本期一等奖5注，二等奖18注，中奖红球02、06、09、17、23、31，蓝球16。",
+
+    "2025.104期，开出红球04、08、13、19、22、28，蓝球05，其中一等奖2注。"
+]
+
+messages = [
+        {"role": "system", "content": f"你帮我完成信息抽取，我给你句子，你抽取{schema}信息，按JSON字符串输出，如果某些信息不存在，用'原文未提及'表示，请参考如下示例："}
+        
+]
+
+for example in examples_data:
+    messages.append(
+        {"role": "user", "content": example["content"]}
+    )
+
+    messages.append(
+        {"role": "assistant", "content": json.dumps(example["answers"], ensure_ascii=False)}
+    )
+
+for q in questions:
+    response = client.chat.completions.create(
+        model="qwen3-max",
+        #model="qwen3:4b",
+        messages=messages + [{"role": "user", "content": f"按照上述的示例，现在抽取这个句子的信息：{q}"}]
+    )
+
+    print(response.choices[0].message.content)
+
+

@@ -1,0 +1,26 @@
+
+from langchain_core.output_parsers import JsonOutputParser, StrOutputParser
+from langchain_community.chat_models.tongyi import ChatTongyi
+from langchain_core.prompts import PromptTemplate
+
+model = ChatTongyi(model="qwen3-max")
+str_output_parser = StrOutputParser()
+json_output_parser = JsonOutputParser()
+
+
+first_prompt = PromptTemplate.from_template(
+    "我邻居姓：{last_name}，刚生了{gender}，请帮忙起一个名字，1并封装为json格式，要求key是name，value是名字。"
+
+)
+
+second_prompt = PromptTemplate.from_template(
+    "姓名：{name}，请帮忙分析这个名字的寓意，并给出一个简短的解释。"
+)
+
+chain = first_prompt | model | json_output_parser | second_prompt | model | str_output_parser
+
+res = chain.invoke({"last_name": "张", "gender": "男"})
+print(res)
+
+for chunk in chain.stream({"last_name": "张", "gender": "男"}):
+    print(chunk, end=" ", flush=True)

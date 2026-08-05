@@ -1,0 +1,9 @@
+def format_func(docs: list[Document]):
+#     if not docs:
+#         return "无相关参考资料"
+#     formatted_str = "["
+#     for doc in docs:
+#         formatted_str += doc.page_content
+#     formatted_str += "]"
+
+#     return formatted_str
