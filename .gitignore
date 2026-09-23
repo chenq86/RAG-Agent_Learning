@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# Secrets
+.env
+.env.*
+
+# RAG runtime data
+p4_RAG项目/chroma_db/
+p4_RAG项目/chat_history/
+p4_RAG项目/md5.text
